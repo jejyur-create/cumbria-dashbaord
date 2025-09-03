@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predictive Analytics Dashboard</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              'police-blue': '#003078',
+              'police-yellow': '#FFDD00',
+              'police-black': '#0B0C0C',
+            },
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+      }
+      .card-shadow {
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
+      }
+    </style>
+</head>
+<body class="bg-gray-900 p-8 text-white">
+
+    <!-- Dashboard Header -->
+    <header class="text-center mb-10">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-2">Predictive Analytics Dashboard</h1>
+        <p class="text-lg text-gray-300">Visualizing Crime Data Analysis and Predictive Modeling</p>
+        <p class="mt-2 text-xl font-bold text-police-yellow">Data for the Cumbria Region of England</p>
+    </header>
+
+    <!-- Key Performance Indicators (KPIs) Section -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <!-- KPI Card: Total Records -->
+        <div class="bg-police-blue rounded-xl p-6 card-shadow text-center text-white">
+            <h3 class="text-lg font-semibold text-white">Total Records Analyzed</h3>
+            <p class="text-4xl font-bold">113,571</p>
+        </div>
+
+        <!-- KPI Card: Columns Used for Prediction -->
+        <div class="bg-police-blue rounded-xl p-6 card-shadow text-center text-white">
+            <h3 class="text-lg font-semibold text-white">Features Used for Model</h3>
+            <p class="text-4xl font-bold">2</p>
+            <p class="text-sm text-gray-200">Month & Location</p>
+        </div>
+
+        <!-- KPI Card: Model Accuracy -->
+        <div class="bg-police-blue rounded-xl p-6 card-shadow text-center text-white">
+            <h3 class="text-lg font-semibold text-white">Model Accuracy</h3>
+            <p class="text-4xl font-bold">41.3%</p>
+            <p class="text-sm text-gray-200">Random Forest Classifier</p>
+        </div>
+
+        <!-- KPI Card: Total Crime Types -->
+        <div class="bg-police-blue rounded-xl p-6 card-shadow text-center text-white">
+            <h3 class="text-lg font-semibold text-white">Total Crime Types</h3>
+            <p class="text-4xl font-bold">11</p>
+        </div>
+    </div>
+
+    <!-- EDA Visualizations Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+        
+        <!-- Visualization Card 1: Distribution of Crime Types -->
+        <div class="bg-white rounded-xl p-6 card-shadow">
+            <h2 class="text-2xl font-bold text-police-blue mb-4">Distribution of Crime Types</h2>
+            <p class="text-gray-500 mb-4">This chart shows the count of each crime type, revealing which are the most common.</p>
+            <img src="crime_type_distribution.png" alt="Distribution of Crime Types" class="w-full h-auto rounded-lg">
+            <p class="mt-4 text-sm text-gray-400 text-center">Figure 1: Distribution of Crime Types. Generated from the Exploratory Data Analysis (EDA) of the cleaned dataset.</p>
+        </div>
+
+        <!-- Visualization Card 2: Crime Count by Month -->
+        <div class="bg-white rounded-xl p-6 card-shadow">
+            <h2 class="text-2xl font-bold text-police-blue mb-4">Crime Count by Month</h2>
+            <p class="text-gray-500 mb-4">This chart visualizes the total number of crimes reported each month, highlighting potential seasonal trends.</p>
+            <img src="crime_by_month.png" alt="Crime Count by Month" class="w-full h-auto rounded-lg">
+            <p class="mt-4 text-sm text-gray-400 text-center">Figure 2: Crime Count by Month.</p>
+        </div>
+        
+        <!-- Visualization Card 3: Correlation Matrix -->
+        <div class="bg-white rounded-xl p-6 card-shadow">
+            <h2 class="text-2xl font-bold text-police-blue mb-4">Correlation Matrix of Numerical Features</h2>
+            <p class="text-gray-500 mb-4">This heatmap shows the statistical relationship between numerical variables like Latitude and Longitude.</p>
+            <img src="correlation_matrix.png" alt="Correlation Matrix" class="w-full h-auto rounded-lg">
+            <p class="mt-4 text-sm text-gray-400 text-center">Figure 3: Correlation Matrix. A perfect correlation (1.00) indicates the variables move in sync, which is expected for geographical coordinates.</p>
+        </div>
+
+        <!-- Visualization Card 4: Latitude Distribution by Crime Type -->
+        <div class="bg-white rounded-xl p-6 card-shadow">
+            <h2 class="text-2xl font-bold text-police-blue mb-4">Latitude Distribution by Crime Type</h2>
+            <p class="text-gray-500 mb-4">This box plot shows if certain crime types tend to occur in specific geographical areas (latitudes).</p>
+            <img src="latitude_by_crime_type.png" alt="Latitude by Crime Type" class="w-full h-auto rounded-lg">
+            <p class="mt-4 text-sm text-gray-400 text-center">Figure 4: Box plot of Latitude by Crime Type. This visualization helps to understand the geographical distribution of each crime type.</p>
+        </div>
+        
+        <!-- Visualization Card 5: Interactive Map -->
+        <div class="bg-white rounded-xl p-6 card-shadow lg:col-span-2">
+            <h2 class="text-2xl font-bold text-police-blue mb-4">Geographical Distribution of Crimes in Cumbria</h2>
+            <p class="text-gray-500 mb-4">This interactive map shows the precise location of crime incidents, revealing clusters and patterns across the Cumbria region.</p>
+            <!-- A separate HTML file is generated for the interactive map -->
+            <iframe src="crime_locations_map.html" width="100%" height="500px" style="border:none;" class="rounded-lg"></iframe>
+            <p class="mt-4 text-sm text-gray-400 text-center">Figure 5: Geographical Distribution of Crimes. This interactive map was generated using the Folium library in Python.</p>
+        </div>
+    </div>
+
+    <!-- Predictive Insights Section -->
+    <div class="bg-white text-police-blue rounded-xl p-8 card-shadow mt-12">
+        <h2 class="text-3xl font-bold text-center mb-6">Predictive Insights: Model in Action</h2>
+        <p class="text-center text-lg text-gray-600 mb-8">
+            The predictive model, with an accuracy of <span class="font-bold">41.3%</span>, can be used to forecast the most likely crime type
+            for a given month and location. This insight can help in resource allocation and strategic planning.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-center">
+            <div class="bg-gray-100 rounded-xl p-6">
+                <h3 class="text-lg font-semibold mb-2">Scenario: New Report in July</h3>
+                <p class="text-gray-600">A new crime has been reported in July in a high-crime area (e.g., a city center).</p>
+            </div>
+            <div class="bg-gray-100 rounded-xl p-6">
+                <h3 class="text-lg font-semibold mb-2">Model's Prediction:</h3>
+                <p class="text-4xl font-extrabold text-police-blue">Anti-social behaviour</p>
+            </div>
+            <div class="bg-gray-100 rounded-xl p-6">
+                <h3 class="text-lg font-semibold mb-2">Recommended Action:</h3>
+                <p class="text-gray-600">Based on historical data, this insight can inform police patrols and resource allocation in the area.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Explanation of the Dashboard -->
+    <div class="mt-12 text-center text-gray-400">
+        <p class="text-sm">This dashboard is a representation of the final deployed application, built with Python. The model accuracy and visualizations are the result of the data analysis pipeline detailed in the accompanying report.</p>
+    </div>
+
+</body>
+</html>
